@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Júlio &amp; Thaiz Ogas — Familia Misionera · JOCUM Passo Fundo</title>
+  <meta name="description" content="Familia misionera en Passo Fundo, Brasil. Usando el fútbol como herramienta de discipulado para niños y adolescentes. Base JOCUM Passo Fundo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --ink: #1a1510;
+      --cream: #f2ede2;
+      --cream2: #e8e0d0;
+      --espresso: #110e09;
+      --coffee: #5a3e28;
+      --caramel: #c49840;
+      --sage: #4e7258;
+      --sage2: #5e8a6a;
+      --sand: #d8cdb5;
+      --stone: #7c7060;
+      --border: #ddd4be;
+      --white: #ffffff;
+      --sh-xl: 0 32px 80px rgba(26,21,16,.28), 0 10px 28px rgba(26,21,16,.16);
+      --sh-lg: 0 16px 40px rgba(26,21,16,.18), 0 4px 14px rgba(26,21,16,.10);
+      --sh-md: 0 6px 20px rgba(26,21,16,.10), 0 2px 6px rgba(26,21,16,.06);
+      --max: 1300px;
+      --r: 24px;
+    }
+
+    /* ── RESET ── */
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:auto;}
+    body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+    a{color:inherit;text-decoration:none;}
+    img{display:block;max-width:100%;}
+    ::selection{background:var(--caramel);color:var(--espresso);}
+    ::-webkit-scrollbar{width:5px;}
+    ::-webkit-scrollbar-track{background:var(--cream);}
+    ::-webkit-scrollbar-thumb{background:var(--sage);border-radius:3px;}
+    ::-webkit-scrollbar-thumb:hover{background:var(--caramel);}
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:none;}}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(.6);opacity:.5;}}
+    @keyframes scrollLine{0%,100%{opacity:.4;transform:scaleY(1);}50%{opacity:.9;transform:scaleY(.55);}}
+
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1);}
+    .reveal.visible{opacity:1;transform:none;}
+    .d1{transition-delay:.10s;} .d2{transition-delay:.20s;} .d3{transition-delay:.30s;} .d4{transition-delay:.40s;} .d5{transition-delay:.50s;}
+
+    /* ── SHELL ── */
+    .shell{width:min(100% - 48px,var(--max));margin:0 auto;}
+
+    /* ── NAV ── */
+    .nav{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      height:68px;display:flex;align-items:center;justify-content:space-between;
+      padding:0 28px;
+      background:rgba(17,14,9,.90);
+      backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+      border-bottom:1px solid rgba(255,255,255,.05);
+      transition:box-shadow .3s;
+    }
+    .nav.scrolled{box-shadow:0 4px 32px rgba(0,0,0,.32);}
+    .progress-bar{position:absolute;bottom:-1px;left:0;height:3px;background:linear-gradient(90deg,var(--sage),var(--caramel));transition:width .08s linear;width:0%;}
+
+    .nav-brand{display:flex;align-items:center;gap:12px;}
+    .nav-logo{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid var(--caramel);}
+    .nav-name{font-weight:800;font-size:.96rem;color:#fff;letter-spacing:-.015em;}
+    .nav-name em{font-style:normal;color:var(--caramel);}
+
+    .nav-links{display:flex;align-items:center;gap:2px;}
+    .nav-links a{color:rgba(255,255,255,.68);font-size:.84rem;font-weight:600;padding:7px 14px;border-radius:999px;transition:.2s;}
+    .nav-links a:hover,.nav-links a.active{background:rgba(255,255,255,.09);color:#fff;}
+
+    .nav-right{display:flex;align-items:center;gap:10px;}
+    .lang-btn{padding:8px 16px;border-radius:999px;border:1.5px solid var(--caramel);background:transparent;color:var(--caramel);font:700 .82rem 'Inter',sans-serif;cursor:pointer;transition:.2s;letter-spacing:.04em;}
+    .lang-btn:hover{background:var(--caramel);color:var(--espresso);}
+
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px;border-radius:10px;}
+    .hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:999px;transition:.3s cubic-bezier(.22,1,.36,1);transform-origin:center;}
+    .hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4px,5px);}
+    .hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+    .hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-5px);}
+
+    .mobile-menu{display:none;position:fixed;inset:0;z-index:99;background:rgba(17,14,9,.97);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:4px;padding-top:72px;}
+    .mobile-menu.open{display:flex;}
+    .mobile-menu a{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:rgba(255,255,255,.72);padding:12px 44px;border-radius:18px;transition:.2s;}
+    .mobile-menu a:hover{background:rgba(255,255,255,.05);color:var(--caramel);}
+    .mobile-menu .lang-btn{margin-top:24px;padding:13px 32px;font-size:.95rem;}
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #110e09;
+      padding: 0;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('Julio y Familia.jpeg');
+      background-size: cover;
+      background-position: center 68%;
+      z-index: 0;
+      filter: brightness(1.08) contrast(1.06) saturate(1.18);
+      transform: scale(1.04);
+      transition: transform 8s ease-out;
+    }
+    .hero:hover .hero-bg {
+      transform: scale(1.00);
+    }
+    /* Degradado inferior — zona de texto */
+    .hero-ov {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        to top,
+        rgba(10,8,5,.97) 0%,
+        rgba(10,8,5,.82) 22%,
+        rgba(10,8,5,.38) 46%,
+        transparent 62%
+      );
+    }
+    /* Degradado superior */
+    .hero-ov2 {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,8,5,.70) 0%,
+        transparent 22%
+      );
+    }
+    /* Degradado lateral izquierdo */
+    .hero-ov3 {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        to right,
+        rgba(10,8,5,.65) 0%,
+        transparent 35%
+      );
+    }
+    /* Degradado lateral derecho */
+    .hero-ov4 {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        to left,
+        rgba(10,8,5,.65) 0%,
+        transparent 35%
+      );
+    }
+    /* Tono cálido cinematográfico */
+    .hero-tone {
+      position: absolute; inset: 0; z-index: 1;
+      background: rgba(90,50,10,.10);
+      mix-blend-mode: multiply;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      width: min(100% - 40px, var(--max));
+      margin: 0 auto;
+      padding: 120px 0 110px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--caramel);
+      font-size: .70rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .26em;
+      margin-bottom: 20px;
+    }
+    .hero-tag-line {
+      display: block; width: 36px; height: 1.5px;
+      background: var(--caramel); border-radius: 999px; flex-shrink: 0;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.4rem, 9vw, 8.5rem);
+      font-weight: 900;
+      color: #f5ede0;
+      line-height: .93;
+      letter-spacing: -.04em;
+      margin-bottom: 24px;
+    }
+    .hero h1 em { color: var(--caramel); font-style: italic; }
+    .hero-sub {
+      font-size: clamp(.95rem, 2vw, 1.10rem);
+      color: rgba(245,237,224,.72);
+      max-width: 560px;
+      line-height: 1.80;
+      margin-bottom: 28px;
+    }
+    .hero-flags {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      margin-bottom: 36px;
+    }
+    .hero-flag {
+      font-size: .80rem; font-weight: 600;
+      color: rgba(245,237,224,.80);
+      padding: 7px 16px; border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .hero-cta-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 16px 32px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--coffee), var(--caramel));
+      color: #fff; font-weight: 800; font-size: .96rem;
+      box-shadow: 0 8px 28px rgba(90,62,40,.50);
+      transition: .25s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(90,62,40,.60); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 16px 28px; border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,.22);
+      color: rgba(255,255,255,.85); font-weight: 700; font-size: .92rem;
+      transition: .22s; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.40); }
+
+    .hero-scroll {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,.38); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .scroll-line { width: 1px; height: 36px; background: linear-gradient(180deg,transparent,rgba(255,255,255,.55)); animation: scrollLine 2s ease-in-out infinite; }
+
+    /* ── STATS ── */
+    .stats{background:var(--espresso);padding:60px 0;border-top:1px solid rgba(255,255,255,.04);}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+    .stat-item{color:#fff;text-align:center;padding:18px 24px;border-right:1px solid rgba(255,255,255,.07);}
+    .stat-item:last-child{border-right:none;}
+    .stat-num{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5vw,3.8rem);font-weight:900;line-height:1;color:var(--caramel);margin-bottom:9px;}
+    .stat-label{font-size:.76rem;font-weight:600;color:rgba(255,255,255,.58);text-transform:uppercase;letter-spacing:.10em;line-height:1.5;}
+
+    /* ── SECTION COMMONS ── */
+    section{padding:100px 0;}
+    .kicker{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.22em;color:var(--sage);display:block;margin-bottom:12px;}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4.4rem);font-weight:900;color:var(--ink);line-height:1.02;letter-spacing:-.035em;margin-bottom:16px;}
+    .section-title em{color:var(--sage);font-style:italic;}
+    .section-lead{color:var(--stone);font-size:1.04rem;line-height:1.84;max-width:640px;}
+    .divider{width:56px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--sage),var(--caramel));margin:18px 0 30px;}
+
+    /* ── HISTORIA (unified) ── */
+    .historia{background:#fff;}
+
+    /* family portrait */
+    .familia-hero{position:relative;width:100%;height:380px;margin:44px 0 56px;overflow:hidden;border-radius:20px;cursor:pointer;}
+    .familia-hero img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:.6s ease;}
+    .familia-hero:hover img{transform:scale(1.04);}
+    .familia-hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(17,14,9,.88) 0%,rgba(17,14,9,.10) 55%,transparent 100%);}
+    .familia-hero-cap{position:absolute;bottom:30px;left:36px;right:36px;color:#fff;}
+    .familia-hero-cap h3{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;margin-bottom:8px;letter-spacing:-.02em;}
+    .fam-flags{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px;}
+    .fam-flag{font-size:.84rem;font-weight:600;color:rgba(255,255,255,.86);}
+    .fam-flag span{color:var(--caramel);}
+
+    /* narrative rows */
+    .narrative{display:flex;flex-direction:column;gap:72px;}
+    .narr-row{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
+    .narr-row.rev{direction:rtl;}
+    .narr-row.rev>*{direction:ltr;}
+
+    .narr-tag{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:rgba(78,114,88,.08);border:1px solid rgba(78,114,88,.16);color:var(--sage);font-size:.78rem;font-weight:800;letter-spacing:.04em;margin-bottom:18px;}
+    .narr-text h3{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.8vw,2rem);font-weight:900;color:var(--ink);letter-spacing:-.025em;margin-bottom:16px;line-height:1.15;}
+    .narr-text p{font-size:.96rem;color:var(--stone);line-height:1.84;margin-bottom:13px;}
+    .narr-photo{position:relative;}
+    .narr-photo img{width:100%;height:340px;object-fit:cover;object-position:top center;border-radius:16px;box-shadow:var(--sh-lg);}
+    .narr-accent{position:absolute;bottom:-18px;right:-18px;background:var(--caramel);color:var(--espresso);padding:16px 20px;border-radius:18px;font-weight:900;font-size:1.5rem;font-family:'Playfair Display',serif;box-shadow:var(--sh-md);}
+    .narr-accent small{display:block;font-family:'Inter',sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.10em;margin-top:2px;opacity:.80;}
+
+    .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+    .tag{padding:6px 13px;border-radius:999px;font-size:.78rem;font-weight:700;background:rgba(78,114,88,.07);color:var(--sage);border:1px solid rgba(78,114,88,.15);}
+
+    /* horizontal timeline */
+    .mini-tl{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:72px;border:1px solid var(--border);border-radius:20px;overflow:hidden;}
+    .mt-item{padding:22px 18px;border-right:1px solid var(--border);position:relative;background:#fff;transition:.2s;}
+    .mt-item:last-child{border-right:none;}
+    .mt-item:hover{background:rgba(78,114,88,.03);}
+    .mt-dot{width:10px;height:10px;border-radius:50%;background:var(--sage);border:2px solid #fff;box-shadow:0 0 0 3px rgba(78,114,88,.20);margin-bottom:12px;}
+    .mt-year{font-size:.69rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em;color:var(--sage);margin-bottom:5px;}
+    .mt-title{font-size:.88rem;font-weight:800;color:var(--ink);line-height:1.28;margin-bottom:4px;}
+    .mt-text{font-size:.78rem;color:var(--stone);line-height:1.5;}
+    .mt-item.now .mt-dot{background:var(--caramel);}
+    .mt-item.now .mt-year{color:var(--caramel);}
+
+    /* ── CAROUSEL ── */
+    .carousel{position:relative;margin-top:72px;}
+    .carr-main{position:relative;overflow:hidden;border-radius:18px;height:420px;background:var(--ink);box-shadow:var(--sh-xl);}
+    .carr-track{display:flex;height:100%;transition:transform .65s cubic-bezier(.22,1,.36,1);will-change:transform;}
+    .carr-slide{flex:0 0 100%;height:100%;cursor:pointer;}
+    .carr-slide img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+    .carr-slide:hover img{transform:scale(1.03);}
+
+    .carr-counter{position:absolute;top:18px;right:20px;z-index:5;background:rgba(17,14,9,.60);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:rgba(255,255,255,.90);font-size:.78rem;font-weight:800;letter-spacing:.12em;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);}
+
+    .carr-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:100%;display:flex;justify-content:space-between;padding:0 18px;pointer-events:none;}
+    .carr-btn{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.11);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid rgba(255,255,255,.22);color:#fff;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;pointer-events:auto;transition:.22s;}
+    .carr-btn:hover{background:rgba(255,255,255,.26);transform:scale(1.10);}
+
+    .carr-label{position:absolute;bottom:0;left:0;right:0;z-index:4;padding:70px 26px 22px;background:linear-gradient(to top,rgba(17,14,9,.80) 0%,transparent 100%);border-radius:0 0 22px 22px;display:flex;align-items:flex-end;gap:12px;}
+    .carr-label-text{font-size:.82rem;font-weight:600;color:rgba(255,255,255,.80);letter-spacing:.04em;margin-right:auto;}
+    .carr-zoom-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.26);display:grid;place-items:center;color:#fff;font-size:.82rem;cursor:pointer;flex-shrink:0;transition:.2s;}
+    .carr-zoom-btn:hover{background:rgba(255,255,255,.26);}
+
+    .carr-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding:4px 0;}
+    .carr-thumbs::-webkit-scrollbar{display:none;}
+    .carr-thumb{flex:0 0 72px;height:52px;border-radius:10px;overflow:hidden;cursor:pointer;opacity:.45;transition:.24s;border:2px solid transparent;background:none;padding:0;}
+    .carr-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+    .carr-thumb.on{opacity:1;border-color:var(--caramel);}
+    .carr-thumb:hover{opacity:.80;}
+
+    .carr-dots{display:flex;gap:5px;justify-content:center;margin-top:14px;}
+    .carr-dot{width:5px;height:5px;border-radius:999px;background:var(--border);cursor:pointer;transition:.25s;border:none;padding:0;}
+    .carr-dot.on{background:var(--caramel);width:20px;}
+
+    /* ── MISIÓN ── */
+    .mision{background:var(--cream);}
+    .mision-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+    .mision-visual{position:relative;}
+    .mision-img-main{width:100%;height:380px;object-fit:cover;border-radius:16px;box-shadow:var(--sh-xl);}
+    .mision-badge{position:absolute;bottom:-20px;right:-20px;background:var(--espresso);color:#fff;padding:20px 24px;border-radius:20px;text-align:center;box-shadow:var(--sh-lg);}
+    .mision-badge-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:var(--caramel);line-height:1;}
+    .mision-badge-label{font-size:.70rem;font-weight:700;color:rgba(255,255,255,.68);text-transform:uppercase;letter-spacing:.09em;margin-top:5px;}
+
+    .feature-grid{display:grid;gap:14px;margin-top:32px;}
+    .feature{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:18px;background:#fff;border:1px solid var(--border);box-shadow:var(--sh-md);transition:.28s;}
+    .feature:hover{transform:translateX(5px);box-shadow:var(--sh-lg);border-color:rgba(78,114,88,.20);}
+    .feature-icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--sage),var(--sage2));display:grid;place-items:center;font-size:1.25rem;flex:0 0 auto;box-shadow:0 4px 14px rgba(78,114,88,.26);}
+    .feature-body h4{font-weight:800;font-size:.94rem;color:var(--ink);margin-bottom:4px;}
+    .feature-body p{font-size:.87rem;color:var(--stone);line-height:1.62;}
+
+    /* ── VIDEOS ── */
+    .videos{background:var(--espresso);color:#fff;}
+    .videos .kicker{color:rgba(255,255,255,.50);}
+    .videos .section-title{color:#fff;}
+    .videos .section-lead{color:rgba(255,255,255,.65);}
+    .videos .divider{background:linear-gradient(90deg,var(--caramel),var(--sand));}
+
+    .videos-top{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;margin-top:40px;}
+    .videos-right{display:grid;grid-template-rows:1fr 1fr;gap:12px;}
+    .videos-bot{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;}
+
+    .vid-card{border-radius:20px;overflow:hidden;background:#1a120a;position:relative;transition:.28s;}
+    .vid-card:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,0,0,.40);}
+
+    .video-wrap{position:relative;}
+    .video-wrap video{width:100%;display:block;object-fit:cover;object-position:center 30%;}
+    .vid-card.main .video-wrap video{height:280px;}
+    .vid-card.sm .video-wrap video{height:134px;}
+    .vid-card.bot .video-wrap video{height:180px;}
+
+    .play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.25s;}
+    .play-btn{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;transition:.25s;box-shadow:0 6px 24px rgba(0,0,0,.32);}
+    .play-btn::after{content:'';width:0;height:0;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent var(--sage);margin-left:5px;}
+    .play-overlay:hover .play-btn{transform:scale(1.12);background:#fff;}
+    .video-wrap.playing .play-overlay{opacity:0;pointer-events:none;}
+
+    .vid-info{padding:13px 16px;}
+    .vid-title{font-weight:800;font-size:.89rem;color:var(--caramel);margin-bottom:3px;}
+    .vid-desc{font-size:.81rem;color:rgba(255,255,255,.58);line-height:1.5;}
+
+    /* ── APOYO ── */
+    .apoyo{background:linear-gradient(150deg,#2a1e14 0%,#110e09 100%);color:#fff;position:relative;overflow:hidden;}
+    .apoyo::before{content:'';position:absolute;top:-80px;right:-80px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(196,152,64,.07) 0%,transparent 70%);pointer-events:none;}
+    .apoyo::after{content:'';position:absolute;bottom:-60px;left:-60px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(90,62,40,.10) 0%,transparent 70%);pointer-events:none;}
+    .apoyo-inner{text-align:center;max-width:760px;margin:0 auto;position:relative;z-index:1;}
+    .apoyo .kicker{color:rgba(255,255,255,.50);}
+    .apoyo .section-title{color:#fff;}
+    .apoyo .section-lead{color:rgba(255,255,255,.75);max-width:none;}
+    .apoyo .divider{background:rgba(255,255,255,.20);margin:18px auto 30px;}
+
+    .apoyo-quote{font-family:'Playfair Display',serif;font-size:1.30rem;font-style:italic;font-weight:800;color:rgba(255,255,255,.88);margin:28px auto;max-width:580px;line-height:1.58;}
+    .apoyo-quote em{color:var(--caramel);font-style:italic;}
+
+    .apoyo-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;}
+    .apoyo-card{padding:28px 20px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);text-align:center;transition:.28s;}
+    .apoyo-card:hover{background:rgba(255,255,255,.13);transform:translateY(-3px);}
+    .apoyo-card-icon{font-size:2.2rem;margin-bottom:14px;}
+    .apoyo-card h4{font-weight:800;font-size:.98rem;margin-bottom:8px;}
+    .apoyo-card p{font-size:.86rem;color:rgba(255,255,255,.70);line-height:1.62;}
+    .btn-wa{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:11px 22px;border-radius:999px;background:#25d366;color:#fff;font-weight:800;font-size:.84rem;transition:.22s;}
+    .btn-wa:hover{background:#1db954;transform:translateY(-2px);}
+
+    /* ── FOOTER ── */
+    footer{background:#0a0804;color:rgba(255,255,255,.56);padding:42px 0;}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+    .footer-brand{font-family:'Playfair Display',serif;font-size:1.08rem;font-weight:900;color:#fff;}
+    .footer-brand em{color:var(--caramel);font-style:normal;}
+    .footer-text{font-size:.81rem;text-align:center;line-height:1.72;}
+    .footer-wa{display:inline-flex;align-items:center;gap:6px;color:#25d366;font-weight:700;transition:.2s;}
+    .footer-wa:hover{color:#1db954;}
+    .footer-jocum{font-size:.82rem;font-weight:700;color:var(--caramel);}
+
+    /* ── FLOATING CTA ── */
+    .floating-cta{position:fixed;bottom:26px;right:26px;z-index:90;display:flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;background:linear-gradient(135deg,var(--coffee),var(--caramel));color:#fff;font-weight:800;font-size:.87rem;box-shadow:0 8px 30px rgba(90,62,40,.52);cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:all .4s cubic-bezier(.22,1,.36,1);opacity:0;transform:translateY(14px);pointer-events:none;}
+    .floating-cta.visible{opacity:1;transform:none;pointer-events:auto;}
+    .floating-cta:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(90,62,40,.62);}
+
+    /* ── LIGHTBOX ── */
+    .lightbox{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.97);place-items:center;}
+    .lightbox.open{display:grid;}
+    .lightbox img{max-width:90vw;max-height:90vh;border-radius:14px;box-shadow:var(--sh-xl);}
+    .lb-close{position:fixed;top:20px;right:24px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.09);display:grid;place-items:center;font-size:1.5rem;color:#fff;cursor:pointer;transition:.2s;}
+    .lb-close:hover{background:rgba(255,255,255,.18);}
+
+    /* ── LANG ── */
+    [data-pt]{display:none;}
+    body.lang-pt [data-es]{display:none;}
+    body.lang-pt [data-pt]{display:revert;}
+    body.lang-pt .ipt{display:inline;}
+    body.lang-pt .ies{display:none;}
+    .ipt{display:none;}
+    .ies{display:inline;}
+
+    /* ── MOBILE BASE ADJUSTMENTS ── */
+    @media(max-width:640px){
+      .shell{width:min(100% - 32px, var(--max));}
+      section{padding:64px 0;}
+      .hero{padding:0;}
+      .hero-content{padding:100px 0 120px;}
+      .stats-grid{grid-template-columns:1fr 1fr;}
+      .stat-item:nth-child(2){border-right:1px solid rgba(255,255,255,.07);}
+      .familia-hero{height:220px;border-radius:14px;}
+      .narr-row{grid-template-columns:1fr;}
+      .narr-row.rev{direction:ltr;}
+      .narr-accent{display:none;}
+      .narr-photo img{height:240px;}
+      .mini-tl{grid-template-columns:1fr 1fr;}
+      .mt-item:nth-child(odd){border-right:none;}
+      .mision-layout{grid-template-columns:1fr;}
+      .mision-badge{display:none;}
+      .apoyo-cards{grid-template-columns:1fr;}
+      .videos-top{grid-template-columns:1fr;}
+      .videos-bot{grid-template-columns:1fr;}
+      .carr-main{height:240px;}
+      .carr-btn{width:40px;height:40px;font-size:.9rem;}
+      .carr-thumbs{display:none;}
+      .footer-inner{flex-direction:column;text-align:center;}
+      .floating-cta{bottom:16px;right:14px;padding:11px 18px;font-size:.82rem;}
+      .nav-links{display:none;}
+      .hamburger{display:flex;}
+    }
+
+    @media(min-width:641px) and (max-width:1099px){
+      .narr-row{grid-template-columns:1fr;}
+      .narr-row.rev{direction:ltr;}
+      .narr-accent{display:none;}
+      .narr-photo img{height:360px;}
+      .mini-tl{grid-template-columns:repeat(3,1fr);}
+      .mt-item:nth-child(3){border-right:none;}
+      .mision-layout{grid-template-columns:1fr;}
+      .mision-badge{display:none;}
+      .apoyo-cards{grid-template-columns:1fr 1fr;}
+      .videos-top{grid-template-columns:1fr;}
+      .videos-bot{grid-template-columns:1fr 1fr;}
+      .stats-grid{grid-template-columns:repeat(2,1fr);}
+      .stat-item:nth-child(2){border-right:none;}
+      .familia-hero{height:280px;}
+      .carr-main{height:320px;}
+      .carr-thumbs{display:none;}
+      .nav-links{display:none;}
+      .hamburger{display:flex;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="nav-brand">
+    <img src="10.jpeg" alt="Familia Ogas" class="nav-logo">
+    <div class="nav-name">Júlio &amp; Thaiz <em>Ogas</em></div>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="#historia" data-es>Historia</a>
+    <a href="#historia" data-pt>História</a>
+    <a href="#mision" data-es>La misión</a>
+    <a href="#mision" data-pt>A missão</a>
+    <a href="#videos">Videos</a>
+    <a href="#apoyo" data-es>Apóyanos</a>
+    <a href="#apoyo" data-pt>Apoie-nos</a>
+  </div>
+  <div class="nav-right">
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">
+      <span id="langLabel">🇧🇷 Português</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#historia" onclick="closeMenu()" data-es>Historia</a>
+  <a href="#historia" onclick="closeMenu()" data-pt>História</a>
+  <a href="#mision" onclick="closeMenu()" data-es>La misión</a>
+  <a href="#mision" onclick="closeMenu()" data-pt>A missão</a>
+  <a href="#videos" onclick="closeMenu()">Videos</a>
+  <a href="#apoyo" onclick="closeMenu()" data-es>Apóyanos</a>
+  <a href="#apoyo" onclick="closeMenu()" data-pt>Apoie-nos</a>
+  <button class="lang-btn" onclick="toggleLang();closeMenu()">
+    <span id="langLabelMobile">🇧🇷 Português</span>
+  </button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-tone"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-ov2"></div>
+  <div class="hero-ov3"></div>
+  <div class="hero-ov4"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="hero-tag-line"></span>
+      <span class="ies">Familia Misionera · JOCUM Passo Fundo</span>
+      <span class="ipt">Família Missionária · JOCUM Passo Fundo</span>
+    </div>
+    <h1>
+      <span data-es>Júlio &amp; Thaiz<br><em>Ogas</em></span>
+      <span data-pt>Júlio &amp; Thaiz<br><em>Ogas</em></span>
+    </h1>
+    <p class="hero-sub" data-es>Llevando el amor de Cristo a través del fútbol y el discipulado a niños y adolescentes en Passo Fundo, Brasil.</p>
+    <p class="hero-sub" data-pt>Levando o amor de Cristo através do futebol e do discipulado a crianças e adolescentes em Passo Fundo, Brasil.</p>
+    <div class="hero-flags">
+      <div class="hero-flag">🇨🇱 Júlio Ogas — Chile</div>
+      <div class="hero-flag">🇧🇷 Thaiz Cabral — Brasil</div>
+      <div class="hero-flag">⚽ Passo Fundo, RS</div>
+    </div>
+    <div class="hero-cta-row">
+      <a href="#historia" class="btn-primary">
+        <span data-es>Conocer su historia</span>
+        <span data-pt>Conhecer sua história</span>
+        ↓
+      </a>
+      <a href="#apoyo" class="btn-ghost">
+        <span data-es>Apoyar la misión</span>
+        <span data-pt>Apoiar a missão</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="ies">scroll</span><span class="ipt">role</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats" id="stats">
+  <div class="shell">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-num" data-target="12" data-suffix="+">12+</div>
+        <div class="stat-label" data-es>Años en misiones<br>(Júlio)</div>
+        <div class="stat-label" data-pt>Anos em missões<br>(Júlio)</div>
+      </div>
+      <div class="stat-item reveal d1">
+        <div class="stat-num" data-target="9" data-suffix="">9</div>
+        <div class="stat-label" data-es>Años en misiones<br>(Thaiz)</div>
+        <div class="stat-label" data-pt>Anos em missões<br>(Thaiz)</div>
+      </div>
+      <div class="stat-item reveal d2">
+        <div class="stat-num" data-target="5" data-suffix="+">5+</div>
+        <div class="stat-label" data-es>Países alcanzados<br>con el evangelio</div>
+        <div class="stat-label" data-pt>Países alcançados<br>com o evangelho</div>
+      </div>
+      <div class="stat-item reveal d3">
+        <div class="stat-num">⚽</div>
+        <div class="stat-label" data-es>Fútbol como<br>herramienta de fe</div>
+        <div class="stat-label" data-pt>Futebol como<br>ferramenta de fé</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORIA + GALERÍA (unified) -->
+<section class="historia" id="historia">
+  <div class="shell">
+
+    <!-- Header -->
+    <div class="reveal">
+      <span class="kicker" data-es>01 · Quiénes somos</span>
+      <span class="kicker" data-pt>01 · Quem somos</span>
+      <h2 class="section-title" data-es>Una familia,<br><em>un llamado</em></h2>
+      <h2 class="section-title" data-pt>Uma família,<br><em>um chamado</em></h2>
+      <div class="divider"></div>
+      <p class="section-lead" data-es>Júlio, Thaiz y su hija forman una familia misionera pionera en Passo Fundo. Dos culturas, una visión: llevar el amor de Dios a través del fútbol a quienes más lo necesitan.</p>
+      <p class="section-lead" data-pt>Júlio, Thaiz e sua filha formam uma família missionária pioneira em Passo Fundo. Duas culturas, uma visão: levar o amor de Deus através do futebol a quem mais precisa.</p>
+    </div>
+
+    <!-- Big family photo -->
+    <div class="familia-hero reveal d1" onclick="openLightbox(this.querySelector('img').src)">
+      <img src="familia.jpeg" alt="Familia Ogas — Júlio, Thaiz y su hija" loading="lazy" style="object-position:center 25%;">
+      <div class="familia-hero-ov"></div>
+      <div class="familia-hero-cap">
+        <h3>Júlio, Thaiz &amp; <span class="ies">su hija</span><span class="ipt">sua filha</span></h3>
+        <div class="fam-flags">
+          <div class="fam-flag">🇨🇱 Júlio Ogas · <span>Santiago, Chile</span></div>
+          <div class="fam-flag">🇧🇷 Thaiz Cabral · <span>Caxias do Sul, RS</span></div>
+          <div class="fam-flag">📍 <span>Passo Fundo · JOCUM</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Narrative: Júlio -->
+    <div class="narrative">
+      <div class="narr-row reveal">
+        <div class="narr-text">
+          <div class="narr-tag">🇨🇱 Júlio Ogas</div>
+          <h3 data-es>Del sur de América<br>a Brasil por vocación</h3>
+          <h3 data-pt>Do sul da América<br>ao Brasil por vocação</h3>
+          <p data-es>Llegué a Brasil en 2014 para comenzar en el campo misionero en Caxias do Sul, participando de la ETED de JOCUM. Al terminar, permanecí en la base como misionero a tiempo completo. Con mi formación en topografía y construcción civil ayudé a construir y enseñar allí.</p>
+          <p data-pt>Cheguei no Brasil em 2014 para começar no campo missionário em Caxias do Sul, participando da ETED da JOCUM. Após o término, permaneci na base como missionário em tempo integral — ajudando a construir e a ensinar os demais missionários.</p>
+          <p data-es>En 2016 traje a Passo Fundo el ministerio ENVIA de JOCUM. Durante la pandemia volví a Chile, regresando en 2022. En Caxias conocí y me casé con Thaiz. Juntos entendimos el llamado: ser pioneros en familia, usando el fútbol para demostrar a niños y adolescentes cuánto los ama Dios.</p>
+          <p data-pt>Em 2016 trouxe para Passo Fundo o ministério ENVIA da JOCUM. Na pandemia voltei ao Chile, retornando em 2022. Em Caxias conheci e me casei com Thaiz. Juntos entendemos o chamado: ser pioneiros em família, usando o futebol para demonstrar a crianças e adolescentes o quanto Deus as ama.</p>
+          <div class="tag-row">
+            <span class="tag">JOCUM</span>
+            <span class="tag">ETED</span>
+            <span class="tag">ENVIA</span>
+            <span class="tag">⚽</span>
+            <span class="tag" data-es>Pionero</span>
+            <span class="tag" data-pt>Pioneiro</span>
+          </div>
+        </div>
+        <div class="narr-photo">
+          <img src="3.jpeg" alt="Júlio Ogas" loading="lazy" style="object-position:center 8%;">
+          <div class="narr-accent">12<small data-es>años en misiones</small><small data-pt>anos em missões</small></div>
+        </div>
+      </div>
+
+      <!-- Narrative: Thaiz -->
+      <div class="narr-row rev reveal">
+        <div class="narr-photo">
+          <img src="10.jpeg" alt="Thaiz Cabral" loading="lazy" style="object-position:center top;">
+          <div class="narr-accent" style="left:-20px;right:auto;">9<small data-es>años en misiones</small><small data-pt>anos em missões</small></div>
+        </div>
+        <div class="narr-text">
+          <div class="narr-tag">🇧🇷 Thaiz Cabral</div>
+          <h3 data-es>Nueve años llevando<br>el amor de Jesús</h3>
+          <h3 data-pt>Nove anos levando<br>o amor de Jesus</h3>
+          <p data-es>Estoy en misiones a tiempo completo desde 2018. Entendí este llamado cuando participé de un entrenamiento para adolescentes por la Misión Amme; me impresionó cómo ayudaban a jóvenes a conocer la Palabra de Dios de forma dinámica y creativa.</p>
+          <p data-pt>Estou em missões em tempo integral desde 2018. Entendi esse chamado quando participei de um treinamento pela Missão Amme — fiquei admirada com a preocupação em ajudar adolescentes a conhecerem a Palavra de Deus de forma dinâmica e criativa.</p>
+          <p data-es>Tuve el privilegio de llevar el amor de Jesús a Paraguay, el Sertão de Maranhão, África y Porto Alegre. Mi corazón está en hacer a Jesús conocido a través de actos de justicia, transformación y amor. En 2024 vinimos como familia a Passo Fundo para implantar la nueva base JOCUM.</p>
+          <p data-pt>Tive o privilégio de levar o amor de Jesus ao Paraguai, Sertão do Maranhão, África e Porto Alegre. Meu coração está em fazer Jesus conhecido através de atos de justiça, transformação e amor. Em 2024 viemos em família para Passo Fundo para implantar a nova base JOCUM.</p>
+          <div class="tag-row">
+            <span class="tag">JOCUM</span>
+            <span class="tag" data-es>Misión Amme</span>
+            <span class="tag" data-pt>Missão Amme</span>
+            <span class="tag">ETED</span>
+            <span class="tag">África</span>
+            <span class="tag" data-es>Paraguay</span>
+            <span class="tag" data-pt>Paraguai</span>
+          </div>
+        </div>
+      </div>
+    </div><!-- /narrative -->
+
+    <!-- Timeline horizontal -->
+    <div class="mini-tl reveal">
+      <div class="mt-item">
+        <div class="mt-dot"></div>
+        <div class="mt-year">2014</div>
+        <div class="mt-title" data-es>Júlio llega a Brasil</div>
+        <div class="mt-title" data-pt>Júlio chega ao Brasil</div>
+        <div class="mt-text">ETED JOCUM · Caxias do Sul</div>
+      </div>
+      <div class="mt-item">
+        <div class="mt-dot"></div>
+        <div class="mt-year">2016</div>
+        <div class="mt-title" data-es>Ministerio ENVIA</div>
+        <div class="mt-title" data-pt>Ministério ENVIA</div>
+        <div class="mt-text" data-es>Passo Fundo</div>
+        <div class="mt-text" data-pt>Passo Fundo</div>
+      </div>
+      <div class="mt-item">
+        <div class="mt-dot"></div>
+        <div class="mt-year">2018</div>
+        <div class="mt-title" data-es>Thaiz: tiempo completo</div>
+        <div class="mt-title" data-pt>Thaiz: tempo integral</div>
+        <div class="mt-text">JOCUM Caxias</div>
+      </div>
+      <div class="mt-item">
+        <div class="mt-dot"></div>
+        <div class="mt-year">2022</div>
+        <div class="mt-title" data-es>Se casan</div>
+        <div class="mt-title" data-pt>Se casam</div>
+        <div class="mt-text">Caxias do Sul</div>
+      </div>
+      <div class="mt-item">
+        <div class="mt-dot"></div>
+        <div class="mt-year">2024</div>
+        <div class="mt-title" data-es>Pioneros en Passo Fundo</div>
+        <div class="mt-title" data-pt>Pioneiros em Passo Fundo</div>
+        <div class="mt-text" data-es>Nueva base JOCUM</div>
+        <div class="mt-text" data-pt>Nova base JOCUM</div>
+      </div>
+      <div class="mt-item now">
+        <div class="mt-dot"></div>
+        <div class="mt-year" data-es>Hoy</div>
+        <div class="mt-year" data-pt>Hoje</div>
+        <div class="mt-title" data-es>⚽ Fútbol y discipulado</div>
+        <div class="mt-title" data-pt>⚽ Futebol e discipulado</div>
+        <div class="mt-text" data-es>¡La misión continúa!</div>
+        <div class="mt-text" data-pt>A missão continua!</div>
+      </div>
+    </div>
+
+    <!-- Carrusel de fotos -->
+    <div class="carousel reveal">
+      <div class="carr-main">
+        <div class="carr-track" id="carrTrack">
+          <div class="carr-slide" onclick="openCurrentSlide()"><img src="1.jpeg" alt="Ministerio" loading="lazy" style="object-position:center 35%;"></div>
+          <div class="carr-slide" onclick="openCurrentSlide()"><img src="2.jpeg" alt="Ministerio" loading="lazy" style="object-position:center 40%;"></div>
+          <div class="carr-slide" onclick="openCurrentSlide()"><img src="3.jpeg" alt="Ministerio" loading="lazy" style="object-position:center 10%;"></div>
+          <div class="carr-slide" onclick="openCurrentSlide()"><img src="4.jpeg" alt="Ministerio" loading="lazy" style="object-position:center 40%;"></div>
+          <div class="carr-slide" onclick="openCurrentSlide()"><img src="5.jpeg" alt="Ministerio" loading="lazy" style="object-position:center 30%;"></div>
+          <div class="carr-slide" onclick="openCurrentSlide()"><img src="6.jpeg" alt="Ministerio" loading="lazy" style="object-position:center 25%;"></div>
+          <div class="carr-slide" onclick="openCurrentSlide()"><img src="WhatsApp Image 2026-08-11 at 7.43.19 PM.jpeg" alt="Ministerio" loading="lazy" style="object-position:center 40%;"></div>
+          <div class="carr-slide" onclick="openCurrentSlide()"><img src="10.jpeg" alt="Ministerio" loading="lazy" style="object-position:center top;"></div>
+          <div class="carr-slide" onclick="openCurrentSlide()"><img src="WhatsApp Image 2026-08-11 at 7.43.24 PM.jpeg" alt="Ministerio" loading="lazy" style="object-position:center 25%;"></div>
+          <div class="carr-slide" onclick="openCurrentSlide()"><img src="familia.jpeg" alt="Familia Ogas" loading="lazy" style="object-position:center 25%;"></div>
+        </div>
+        <div class="carr-nav">
+          <button class="carr-btn" onclick="carrMove(-1)" aria-label="Anterior">&#8592;</button>
+          <button class="carr-btn" onclick="carrMove(1)" aria-label="Siguiente">&#8594;</button>
+        </div>
+        <div class="carr-counter" id="carrCounter">01 / 10</div>
+        <div class="carr-label">
+          <span class="carr-label-text ies">Ministerio en Passo Fundo</span>
+          <span class="carr-label-text ipt">Ministério em Passo Fundo</span>
+          <button class="carr-zoom-btn" onclick="openCurrentSlide()" aria-label="Ampliar foto">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="carr-thumbs" id="carrThumbs"></div>
+      <div class="carr-dots" id="carrDots"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MISIÓN -->
+<section class="mision" id="mision">
+  <div class="shell">
+    <div class="mision-layout">
+      <div class="mision-visual reveal">
+        <img src="WhatsApp Image 2026-08-11 at 7.43.20 PM.jpeg" alt="Ministerio deportivo" class="mision-img-main" loading="lazy" style="object-position:center 20%;">
+        <div class="mision-badge">
+          <div class="mision-badge-num">⚽</div>
+          <div class="mision-badge-label" data-es>Fútbol<br>como fe</div>
+          <div class="mision-badge-label" data-pt>Futebol<br>como fé</div>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <span class="kicker" data-es>02 · El deporte como evangelio</span>
+        <span class="kicker" data-pt>02 · O esporte como evangelho</span>
+        <h2 class="section-title" data-es>El fútbol<br>que <em>transforma</em></h2>
+        <h2 class="section-title" data-pt>O futebol<br>que <em>transforma</em></h2>
+        <div class="divider"></div>
+        <p class="section-lead" data-es>En las canchas de Passo Fundo, Júlio y Thaiz enseñan mucho más que fútbol. Cada entrenamiento es una oportunidad para hablar de valores, disciplina y el amor de Dios.</p>
+        <p class="section-lead" data-pt>Nas quadras de Passo Fundo, Júlio e Thaiz ensinam muito mais do que futebol. Cada treino é uma oportunidade de falar de valores, disciplina e o amor de Deus.</p>
+        <div class="feature-grid" style="margin-top:32px;">
+          <div class="feature reveal d2">
+            <div class="feature-icon">⚽</div>
+            <div class="feature-body">
+              <h4 data-es>Fútbol y discipulado</h4>
+              <h4 data-pt>Futebol e discipulado</h4>
+              <p data-es>El deporte abre puertas que las paredes de una iglesia a veces no pueden abrir.</p>
+              <p data-pt>O esporte abre portas que as paredes de uma igreja às vezes não conseguem abrir.</p>
+            </div>
+          </div>
+          <div class="feature reveal d3">
+            <div class="feature-icon">👧</div>
+            <div class="feature-body">
+              <h4 data-es>Niños y adolescentes</h4>
+              <h4 data-pt>Crianças e adolescentes</h4>
+              <p data-es>Sembrando carácter y valores de Dios en la generación más joven desde temprana edad.</p>
+              <p data-pt>Semeando caráter e valores de Deus na geração mais jovem desde cedo.</p>
+            </div>
+          </div>
+          <div class="feature reveal d4">
+            <div class="feature-icon">🏗️</div>
+            <div class="feature-body">
+              <h4 data-es>Pioneros en Passo Fundo</h4>
+              <h4 data-pt>Pioneiros em Passo Fundo</h4>
+              <p data-es>Construyendo desde cero la primera base misionera de JOCUM en la ciudad.</p>
+              <p data-pt>Construindo do zero a primeira base missionária da JOCUM na cidade.</p>
+            </div>
+          </div>
+          <div class="feature reveal d5">
+            <div class="feature-icon">👨‍👩‍👧</div>
+            <div class="feature-body">
+              <h4 data-es>Una familia en misión</h4>
+              <h4 data-pt>Uma família em missão</h4>
+              <p data-es>Sirviendo juntos, demostrando en su propia vida el amor que predican.</p>
+              <p data-pt>Servindo juntos, demonstrando em sua própria vida o amor que pregam.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="videos" id="videos">
+  <div class="shell">
+    <div class="reveal">
+      <span class="kicker" data-es>03 · En movimiento</span>
+      <span class="kicker" data-pt>03 · Em movimento</span>
+      <h2 class="section-title" data-es>Videos del<br><em>ministerio</em></h2>
+      <h2 class="section-title" data-pt>Vídeos do<br><em>ministério</em></h2>
+      <div class="divider"></div>
+      <p class="section-lead" data-es>El deporte en acción. Niños y adolescentes descubriendo el amor de Dios en cada partido.</p>
+      <p class="section-lead" data-pt>O esporte em ação. Crianças e adolescentes descobrindo o amor de Deus em cada jogo.</p>
+    </div>
+
+    <!-- Featured + 2 stacked -->
+    <div class="videos-top">
+      <div class="vid-card main reveal d1">
+        <div class="video-wrap" id="vw1">
+          <video preload="none" poster="1.jpeg" id="v1"><source src="1.mp4" type="video/mp4"></video>
+          <div class="play-overlay" onclick="playVideo('vw1','v1')"><div class="play-btn"></div></div>
+        </div>
+        <div class="vid-info">
+          <div class="vid-title" data-es>Ministerio deportivo</div>
+          <div class="vid-title" data-pt>Ministério esportivo</div>
+          <div class="vid-desc" data-es>Un vistazo al entrenamiento semanal con los niños.</div>
+          <div class="vid-desc" data-pt>Um olhar ao treino semanal com as crianças.</div>
+        </div>
+      </div>
+      <div class="videos-right">
+        <div class="vid-card sm reveal d2">
+          <div class="video-wrap" id="vw2">
+            <video preload="none" poster="2.jpeg" id="v2"><source src="2.mp4" type="video/mp4"></video>
+            <div class="play-overlay" onclick="playVideo('vw2','v2')"><div class="play-btn"></div></div>
+          </div>
+          <div class="vid-info">
+            <div class="vid-title" data-es>La base en Passo Fundo</div>
+            <div class="vid-title" data-pt>A base em Passo Fundo</div>
+            <div class="vid-desc" data-es>Donde todo sucede.</div>
+            <div class="vid-desc" data-pt>Onde tudo acontece.</div>
+          </div>
+        </div>
+        <div class="vid-card sm reveal d3">
+          <div class="video-wrap" id="vw3">
+            <video preload="none" poster="WhatsApp Image 2026-08-11 at 7.43.19 PM.jpeg" id="v3"><source src="WhatsApp Video 2026-08-11 at 7.43.23 PM.mp4" type="video/mp4"></video>
+            <div class="play-overlay" onclick="playVideo('vw3','v3')"><div class="play-btn"></div></div>
+          </div>
+          <div class="vid-info">
+            <div class="vid-title" data-es>Con los chicos</div>
+            <div class="vid-title" data-pt>Com os meninos</div>
+            <div class="vid-desc" data-es>Momentos del ministerio.</div>
+            <div class="vid-desc" data-pt>Momentos do ministério.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 equal below -->
+    <div class="videos-bot">
+      <div class="vid-card bot reveal d1">
+        <div class="video-wrap" id="vw4">
+          <video preload="none" poster="WhatsApp Image 2026-08-11 at 7.43.25 PM.jpeg" id="v4"><source src="WhatsApp Video 2026-08-11 at 7.43.25 PM.mp4" type="video/mp4"></video>
+          <div class="play-overlay" onclick="playVideo('vw4','v4')"><div class="play-btn"></div></div>
+        </div>
+        <div class="vid-info">
+          <div class="vid-title" data-es>Fútbol y misión</div>
+          <div class="vid-title" data-pt>Futebol e missão</div>
+          <div class="vid-desc" data-es>La fe en acción en la cancha.</div>
+          <div class="vid-desc" data-pt>A fé em ação na quadra.</div>
+        </div>
+      </div>
+      <div class="vid-card bot reveal d2">
+        <div class="video-wrap" id="vw5">
+          <video preload="none" poster="WhatsApp Image 2026-08-11 at 7.43.26 PM.jpeg" id="v5"><source src="WhatsApp Video 2026-08-13 at 6.58.15 PM.mp4" type="video/mp4"></video>
+          <div class="play-overlay" onclick="playVideo('vw5','v5')"><div class="play-btn"></div></div>
+        </div>
+        <div class="vid-info">
+          <div class="vid-title">Passo Fundo</div>
+          <div class="vid-desc" data-es>Comunidad y fe.</div>
+          <div class="vid-desc" data-pt>Comunidade e fé.</div>
+        </div>
+      </div>
+      <div class="vid-card bot reveal d3">
+        <div class="video-wrap" id="vw6">
+          <video preload="none" poster="WhatsApp Image 2026-08-11 at 7.43.24 PM.jpeg" id="v6"><source src="WhatsApp Video 2026-08-11 at 7.43.24 PM.mp4" type="video/mp4"></video>
+          <div class="play-overlay" onclick="playVideo('vw6','v6')"><div class="play-btn"></div></div>
+        </div>
+        <div class="vid-info">
+          <div class="vid-title" data-es>En familia</div>
+          <div class="vid-title" data-pt>Em família</div>
+          <div class="vid-desc" data-es>Viviendo la misión juntos.</div>
+          <div class="vid-desc" data-pt>Vivendo a missão juntos.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APOYO -->
+<section class="apoyo" id="apoyo">
+  <div class="shell">
+    <div class="apoyo-inner">
+      <div class="reveal">
+        <span class="kicker" data-es>04 · Únete</span>
+        <span class="kicker" data-pt>04 · Junte-se</span>
+        <h2 class="section-title" data-es>Apóyanos<br>en la <em>misión</em></h2>
+        <h2 class="section-title" data-pt>Apoie-nos<br>na <em>missão</em></h2>
+        <div class="divider"></div>
+        <p class="section-lead" data-es>La obra en Passo Fundo crece gracias al apoyo de personas que creen en este llamado. Puedes ser parte de esta historia.</p>
+        <p class="section-lead" data-pt>A obra em Passo Fundo cresce graças ao apoio de pessoas que acreditam nesse chamado. Você pode fazer parte dessa história.</p>
+        <p class="apoyo-quote" data-es>"Llevar el amor de Dios a los más pequeños es el privilegio más grande de nuestras vidas." — <em>Júlio &amp; Thaiz</em></p>
+        <p class="apoyo-quote" data-pt>"Levar o amor de Deus aos menores é o maior privilégio de nossas vidas." — <em>Júlio &amp; Thaiz</em></p>
+      </div>
+      <div class="apoyo-cards">
+        <div class="apoyo-card reveal d1">
+          <div class="apoyo-card-icon">🙏</div>
+          <h4 data-es>Oración</h4>
+          <h4 data-pt>Oração</h4>
+          <p data-es>Ora por la familia Ogas, por los niños del ministerio y por el crecimiento de la base JOCUM en Passo Fundo.</p>
+          <p data-pt>Ore pela família Ogas, pelas crianças do ministério e pelo crescimento da base JOCUM em Passo Fundo.</p>
+        </div>
+        <div class="apoyo-card reveal d2">
+          <div class="apoyo-card-icon">📢</div>
+          <h4 data-es>Difusión</h4>
+          <h4 data-pt>Divulgação</h4>
+          <p data-es>Comparte su historia. Cada persona que conoce a Júlio y Thaiz puede convertirse en un puente de apoyo.</p>
+          <p data-pt>Compartilhe a história deles. Cada pessoa que os conhece pode se tornar uma ponte de apoio.</p>
+        </div>
+        <div class="apoyo-card reveal d3">
+          <div class="apoyo-card-icon">🤝</div>
+          <h4 data-es>Contacto</h4>
+          <h4 data-pt>Contato</h4>
+          <p data-es>¿Quieres apoyar económicamente? Escríbeles directamente para conocer cómo puedes contribuir a la misión.</p>
+          <p data-pt>Quer apoiar financeiramente? Escreva diretamente para saber como você pode contribuir com a missão.</p>
+          <a href="https://wa.me/555491024463" target="_blank" rel="noopener" class="btn-wa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span data-es>Escribir por WhatsApp</span>
+            <span data-pt>Enviar mensagem no WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="shell">
+    <div class="footer-inner">
+      <div class="footer-brand">Júlio &amp; Thaiz <em>Ogas</em></div>
+      <div class="footer-text">
+        <span data-es>Familia Misionera · JOCUM Passo Fundo, RS · Brasil</span>
+        <span data-pt>Família Missionária · JOCUM Passo Fundo, RS · Brasil</span><br>
+        <a href="https://wa.me/555491024463" target="_blank" rel="noopener" class="footer-wa">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          +55 54 9102-4463
+        </a><br>
+        <span data-es>© 2026 — Todos los derechos reservados</span>
+        <span data-pt>© 2026 — Todos os direitos reservados</span>
+      </div>
+      <div class="footer-jocum">JOCUM · Passo Fundo 🇧🇷</div>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lb-close" onclick="closeLightbox()">✕</div>
+  <img id="lightboxImg" src="" alt="Foto ampliada">
+</div>
+
+<!-- FLOATING CTA -->
+<a class="floating-cta" id="floatingCta" href="https://wa.me/555491024463" target="_blank" rel="noopener">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span data-es>Contáctanos</span><span data-pt>Fale conosco</span>
+</a>
+
+<script>
+  /* ── LANG ── */
+  let lang = 'es';
+  function toggleLang(){
+    lang = lang === 'es' ? 'pt' : 'es';
+    document.body.classList.toggle('lang-pt', lang === 'pt');
+    const label = lang === 'es' ? '🇧🇷 Português' : '🇪🇸 Español';
+    document.getElementById('langLabel').textContent = label;
+    document.getElementById('langLabelMobile').textContent = label;
+    document.documentElement.lang = lang;
+  }
+
+  /* ── HAMBURGER ── */
+  function toggleMenu(){
+    const h = document.getElementById('hamburger');
+    const m = document.getElementById('mobileMenu');
+    h.classList.toggle('open');
+    m.classList.toggle('open');
+    document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+  }
+  function closeMenu(){
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ── PROGRESS BAR ── */
+  const progressBar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const total = document.body.scrollHeight - window.innerHeight;
+    progressBar.style.width = (total > 0 ? window.scrollY / total * 100 : 0) + '%';
+  }, { passive: true });
+
+  /* ── NAV SCROLLED ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  /* ── REVEAL ── */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.10 });
+  document.querySelectorAll('.reveal').forEach(r => revealObs.observe(r));
+
+  /* ── COUNTERS ── */
+  function countUp(el, target, suffix, dur){
+    const step = target / (dur / 16); let cur = 0;
+    const t = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = Math.round(cur) + suffix;
+      if(cur >= target) clearInterval(t);
+    }, 16);
+  }
+  const statsObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.querySelectorAll('[data-target]').forEach(el => {
+          const target = parseInt(el.dataset.target);
+          if(!isNaN(target)) countUp(el, target, el.dataset.suffix || '', 1400);
+        });
+        statsObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  const statsEl = document.getElementById('stats');
+  if(statsEl) statsObs.observe(statsEl);
+
+  /* ── ACTIVE NAV ── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const activeObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { threshold: 0.35 });
+  sections.forEach(s => activeObs.observe(s));
+
+  /* ── VIDEO PLAY ── */
+  function playVideo(wrapId, videoId){
+    const wrap = document.getElementById(wrapId);
+    const video = document.getElementById(videoId);
+    video.controls = true;
+    video.play();
+    wrap.classList.add('playing');
+    video.addEventListener('pause', () => wrap.classList.remove('playing'));
+    video.addEventListener('ended', () => wrap.classList.remove('playing'));
+  }
+
+  /* ── FLOATING CTA ── */
+  const floatingCta = document.getElementById('floatingCta');
+  window.addEventListener('scroll', () => {
+    floatingCta.classList.toggle('visible', window.scrollY > 320);
+  }, { passive: true });
+
+  /* ── LIGHTBOX ── */
+  function openLightbox(src){
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowLeft' && document.getElementById('lightbox').classList.contains('open')) return;
+  });
+
+  /* ── CAROUSEL ── */
+  (function(){
+    const IMGS = [
+      '1.jpeg','2.jpeg','3.jpeg','4.jpeg','5.jpeg','6.jpeg',
+      'WhatsApp Image 2026-08-11 at 7.43.19 PM.jpeg',
+      '10.jpeg',
+      'WhatsApp Image 2026-08-11 at 7.43.24 PM.jpeg',
+      'familia.jpeg'
+    ];
+    const track   = document.getElementById('carrTrack');
+    const thumbsEl = document.getElementById('carrThumbs');
+    const dotsEl  = document.getElementById('carrDots');
+    const counter = document.getElementById('carrCounter');
+    const total   = IMGS.length;
+    let cur = 0, autoT;
+
+    /* Build thumbnails */
+    IMGS.forEach((src, i) => {
+      const th = document.createElement('button');
+      th.className = 'carr-thumb' + (i === 0 ? ' on' : '');
+      th.setAttribute('aria-label', 'Foto ' + (i + 1));
+      th.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
+      th.addEventListener('click', () => carrGoTo(i));
+      thumbsEl.appendChild(th);
+
+      const d = document.createElement('button');
+      d.className = 'carr-dot' + (i === 0 ? ' on' : '');
+      d.setAttribute('aria-label', 'Foto ' + (i + 1));
+      d.addEventListener('click', () => carrGoTo(i));
+      dotsEl.appendChild(d);
+    });
+
+    let initialized = false;
+    function update() {
+      track.style.transform = `translateX(-${cur * 100}%)`;
+      document.querySelectorAll('.carr-thumb').forEach((t, i) => t.classList.toggle('on', i === cur));
+      document.querySelectorAll('.carr-dot').forEach((d, i) => d.classList.toggle('on', i === cur));
+      counter.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+      if (initialized && thumbsEl.offsetParent !== null) {
+        const thumb = thumbsEl.children[cur];
+        thumbsEl.scrollLeft = thumb.offsetLeft - thumbsEl.offsetWidth / 2 + thumb.offsetWidth / 2;
+      }
+      window._carrCur = cur;
+    }
+
+    window.openCurrentSlide = function() {
+      const slides = track.querySelectorAll('.carr-slide img');
+      if (slides[window._carrCur]) openLightbox(slides[window._carrCur].src);
+    };
+
+    function clearAutoT() { clearInterval(autoT); }
+    function startAutoT() { autoT = setInterval(() => { cur = (cur + 1) % total; update(); }, 5000); }
+
+    window.carrMove = function(n) { clearAutoT(); cur = (cur + n + total) % total; update(); startAutoT(); };
+    window.carrGoTo = function(n) { clearAutoT(); cur = n; update(); startAutoT(); };
+
+    update();
+    initialized = true;
+    startAutoT();
+
+    const carr = track.closest('.carousel');
+    carr.addEventListener('mouseenter', clearAutoT);
+    carr.addEventListener('mouseleave', startAutoT);
+
+    /* Touch swipe */
+    let tx = 0;
+    carr.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+    carr.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 44) carrMove(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>
